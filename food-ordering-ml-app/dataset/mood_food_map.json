@@ -1,0 +1,7 @@
+{
+  "happy": ["Ice Cream", "Gulab Jamun", "Rasmalai", "Brownie", "Tiramisu"],
+  "anxious": ["Pasta Alfredo", "Lassi", "Fresh Lime", "Iced Tea", "Coconut Water"],
+  "sad": ["Butter Chicken", "Dal Tadka", "Palak Paneer", "Veg Manchurian", "Fruit Salad"],
+  "excited": ["Biryani", "Chicken 65", "Seekh Kebab", "Steak", "Prawn Masala"],
+  "hungry": ["Dal Tadka", "Prawn Masala", "Grilled Salmon", "Falafel Bowl", "Veggie Curry"]
+}

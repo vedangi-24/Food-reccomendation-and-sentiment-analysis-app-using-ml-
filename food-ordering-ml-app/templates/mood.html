@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>😊 Mood Food - FoodieHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50 min-h-screen">
+    <header class="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 text-white shadow-lg p-6">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-3xl font-bold flex items-center">
+                <span class="mr-3">😊</span> Mood Food Recommender
+            </h1>
+            <div class="flex space-x-4">
+                <a href="/" class="bg-white/20 px-6 py-3 rounded-xl hover:bg-white/30">🏠 Home</a>
+                <a href="/cart" class="bg-white/20 px-6 py-3 rounded-xl hover:bg-white/30 flex items-center">
+                    🛒 Cart <span id="cart-count" class="ml-1 bg-red-500 text-white rounded-full px-2 py-1 text-sm font-bold">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-6 py-16">
+        <div class="text-center mb-16">
+            <h2 class="text-5xl font-bold mb-6 bg-gradient-to-r from-purple-600 to-orange-600 bg-clip-text text-transparent">
+                How are you feeling today?
+            </h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">AI matches your mood to perfect foods! 😋</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 lg:grid-cols-5 gap-6 mb-16">
+            <div class="mood-btn bg-gradient-to-br from-yellow-400 to-orange-500 text-white p-8 rounded-3xl shadow-2xl hover:shadow-3xl hover:scale-105 cursor-pointer group transition-all">
+                <div class="text-5xl mb-4 animate-bounce">😊</div>
+                <h3 class="text-2xl font-bold mb-2 group-hover:text-white">Happy</h3>
+                <p class="opacity-90">Sweets & comfort</p>
+            </div>
+            <div class="mood-btn bg-gradient-to-br from-blue-400 to-indigo-500 text-white p-8 rounded-3xl shadow-2xl hover:shadow-3xl hover:scale-105 cursor-pointer group transition-all">
+                <div class="text-5xl mb-4 animate-bounce">😟</div>
+                <h3 class="text-2xl font-bold mb-2 group-hover:text-white">Anxious</h3>
+                <p class="opacity-90">Light & calming</p>
+            </div>
+            <div class="mood-btn bg-gradient-to-br from-blue-400 to-blue-600 text-white p-8 rounded-3xl shadow-2xl hover:shadow-3xl hover:scale-105 cursor-pointer group transition-all">
+                <div class="text-5xl mb-4 animate-bounce">😢</div>
+                <h3 class="text-2xl font-bold mb-2 group-hover:text-white">Sad</h3>
+                <p class="opacity-90">Comfort food</p>
+            </div>
+            <div class="mood-btn bg-gradient-to-br from-green-400 to-emerald-500 text-white p-8 rounded-3xl shadow-2xl hover:shadow-3xl hover:scale-105 cursor-pointer group transition-all">
+                <div class="text-5xl mb-4 animate-bounce">🤩</div>
+                <h3 class="text-2xl font-bold mb-2 group-hover:text-white">Excited</h3>
+                <p class="opacity-90">Spicy & bold</p>
+            </div>
+            <div class="mood-btn bg-gradient-to-br from-gray-400 to-gray-600 text-white p-8 rounded-3xl shadow-2xl hover:shadow-3xl hover:scale-105 cursor-pointer group transition-all">
+                <div class="text-5xl mb-4 animate-bounce">😋</div>
+                <h3 class="text-2xl font-bold mb-2 group-hover:text-white">Hungry</h3>
+                <p class="opacity-90">Hearty meals</p>
+            </div>
+        </div>
+
+        <div id="mood-recs" class="hidden bg-white/90 backdrop-blur-xl rounded-3xl p-12 shadow-2xl">
+            <div class="flex justify-between items-center mb-12">
+                <h2 id="mood-title" class="text-4xl font-bold bg-gradient-to-r from-purple-600 to-orange-600 bg-clip-text text-transparent">Mood-based Picks</h2>
+                <button onclick="hideMoodRecs()" class="bg-gray-200 px-6 py-3 rounded-xl hover:bg-gray-300 transition-all">← Back to Moods</button>
+            </div>
+            <div id="recs-grid-mood" class="grid md:grid-cols-4 gap-6">
+                <!-- Dynamic mood foods -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const moodMap = {
+            'happy': ['Ice Cream', 'Chocolate Cake', 'Gulab Jamun', 'Rasmalai', 'Jalebi'],
+            'anxious': ['Salad', 'Soup', 'Pasta', 'Rose Milk', 'Fresh Lime Soda'],
+            'sad': ['Pizza', 'Ice Cream', 'Pasta', 'Biryani', 'Butter Chicken'],
+            'excited': ['Biryani', 'Butter Chicken', 'Steak', 'Chicken 65', 'Seekh Kebab'],
+            'hungry': ['Dal Tadka', 'Prawn Masala', 'Penne Arrabiata', 'Chicken 65', 'Dal', 'Prawn', 'Pasta', 'Chicken', 'BBQ Ribs', 'Fish & Chips']
+        };
+
+        document.querySelectorAll('.mood-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const mood = btn.querySelector('h3').textContent.toLowerCase();
+                showMoodRecs(mood);
+            });
+        });
+
+        function showMoodRecs(mood) {
+            document.querySelectorAll('.mood-btn').forEach(b => b.style.opacity = '0.5');
+            document.getElementById('mood-recs').classList.remove('hidden');
+            document.querySelector('#mood-title').textContent = `${mood.charAt(0).toUpperCase() + mood.slice(1)} Mood Foods 😋`;
+            
+            // Filter foods matching mood
+            fetch(`/api/mood-foods/${mood}`)
+                .then(r => r.json())
+                .then(data => {
+                    console.log('Raw API response:', data);
+                    const foods = data; // Direct array from API
+                    console.log('Available foods:', foods.map(f => f.food_name));
+                    console.log('Mood keywords:', moodMap[mood]);
+                    const moodFoods = foods.slice(0,8); // Use all returned foods directly
+                    console.log('Filtered mood foods:', moodFoods.length, moodFoods.map(f => f.food_name));
+                    renderMoodFoods(moodFoods);
+                })
+                .catch(err => {
+                    console.error('API error:', err);
+                    renderMoodFoods([]); // Show empty on error
+                });
+        }
+
+        function hideMoodRecs() {
+            document.getElementById('mood-recs').classList.add('hidden');
+            document.querySelectorAll('.mood-btn').forEach(b => b.style.opacity = '1');
+        }
+
+        function renderMoodFoods(foods) {
+            document.getElementById('recs-grid-mood').innerHTML = foods.map(food => `
+                <div class="group bg-gradient-to-br from-orange-50 to-yellow-50 p-6 rounded-3xl shadow-xl hover:shadow-2xl hover:scale-105 transition-all cursor-pointer">
+                    <img src="${food.image}" class="w-full h-40 object-cover rounded-2xl mb-4">
+                    <h4 class="font-bold text-xl mb-2">${food.food_name}</h4>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-2xl">⭐${food.rating.toFixed(1)}</span>
+                        <span class="font-bold text-orange-500">₹${food.price.toFixed(0)}</span>
+                    </div>
+                    <button onclick="addToCart('${food.food_name}', ${food.price}, '${food.image}')" 
+                            class="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white py-3 rounded-xl font-bold hover:from-orange-600">
+                        🛒 Add to Cart
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Cart count update
+        function updateCartCount() {
+            const count = JSON.parse(localStorage.getItem('foodieCart') || '[]').length;
+            document.getElementById('cart-count').textContent = count;
+        }
+        updateCartCount();
+    </script>
+</body>
+</html>
+
