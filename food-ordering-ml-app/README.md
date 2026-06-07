@@ -1,5 +1,7 @@
 # 🍔 Food Ordering Website with ML Recommendations & Sentiment Analysis 
 
+Built using Flask, Machine Learning, NLP, TF-IDF Recommendation Engine, and Sentiment Analysis on Amazon Food Reviews.
+
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
 [![Flask](https://img.shields.io/badge/Flask-3.0-green.svg)](https://flask.palletsprojects.com/)
 [![scikit-learn](https://img.shields.io/badge/scikit-learn-yellow.svg)](https://scikit-learn.org/)
@@ -17,6 +19,33 @@ Interactive food ordering app with **content-based recommendations** and **senti
 - 🎨 Foodie theme: Warm colors, emojis, smooth animations, responsive
 
 **Dataset**: Amazon Fine Food Reviews (Kaggle) - 500k reviews → sampled to 10k for speed.
+
+## 📸 Screenshots
+
+### Home Page
+
+![Home Page](screenshots/home.png)
+
+### Recommendations
+
+![Recommendations](screenshots/recommendations.png)
+
+### Sentiment Analysis
+
+![Sentiment Analysis](screenshots/sentiment.png)
+
+### Cart
+
+![Cart](screenshots/cart.png)
+
+## 📊 Project Results
+
+* Processed 10,000+ Amazon food reviews
+* Built a content-based recommendation engine using TF-IDF and cosine similarity
+* Implemented sentiment analysis using VADER and TextBlob
+* Generated personalized food recommendations based on review similarity
+* Interactive visualizations using Plotly
+* Full-stack application built with Flask, HTML, CSS, and JavaScript
 
 ## 🚀 Quick Start
 ```bash
@@ -43,18 +72,26 @@ Auto-downloads dataset on first run!
 ## 📁 File Structure
 ```
 food-ordering-ml-app/
-├── app.py              # Flask routes, ML models, dataset download
-├── requirements.txt    # Dependencies
-├── dataset/reviews.csv # Amazon food reviews (auto-download)
+├── app.py
+├── requirements.txt
+├── dataset/
+│   └── reviews.csv
+├── screenshots/
+│   ├── home.png
+│   ├── recommendations.png
+│   ├── sentiment.png
+│   └── cart.png
 ├── templates/
-│   └── index.html     # Main UI (menu, recs, sentiment, cart)
+│   └── index.html
 ├── static/
-│   ├── css/style.css  # Foodie theme (oranges, emojis, animations)
-│   └── js/main.js     # Search, recs fetch, Plotly charts, cart JS
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── main.js
 ├── tests/
 │   └── test_app.py
 ├── Dockerfile
-└── README.md          # This!
+└── README.md         # This!
 ```
 
 ## 🤖 ML Details
